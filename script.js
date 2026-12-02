@@ -1784,7 +1784,8 @@ saveProfileButton.addEventListener("click", async function() {
         console.warn("Sinkronisasi username gagal:", syncError);
 
         profileStatus.textContent =
-          "Profil tersimpan, tetapi sinkronisasi login username gagal. Coba simpan profil lagi.";
+          "Profil tersimpan, tetapi sinkronisasi gagal: " +
+          (syncError.message || "Kesalahan tidak diketahui.");
       }
     } else {
       profileStatus.textContent =
@@ -5955,7 +5956,7 @@ async function loadPrivacySettingsFromFirebase(accountData) {
   }
 
   applyPrivacySettings();
-  await savePrivacySettings();
+  savePrivacySettings();
 }
 
 applyPrivacySettings();
