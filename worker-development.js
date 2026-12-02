@@ -47,7 +47,7 @@ async function verifikasiFirebase(request, env) {
     }
   );
 
-  if (!response.ok) return null;
+  if (!response.ok) { const detail = await response.text(); console.error("FIREBASE_LOOKUP_FAILED", response.status, detail); return null; }
 
   const account = await response.json();
   const user = account.users && account.users[0];
