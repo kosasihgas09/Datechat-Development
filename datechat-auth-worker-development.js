@@ -35,7 +35,7 @@ async function firebaseLookup(idToken, apiKey) {
 
   if (!response.ok || !data.users?.[0]) {
     const detail = data.error?.message || ("HTTP_" + response.status);
-    throw new Error("Token login tidak valid.");
+    throw new Error("Verifikasi token Firebase gagal: " + detail);
   }
 
   return data.users[0];
@@ -53,7 +53,12 @@ async function getFirestoreDocument(projectId, collection, id, idToken) {
   });
 
   if (!response.ok) {
-    throw new Error("Tidak bisa membaca data profil.");
+    const errorData = await response.json().catch(() => ({}));
+    const detail = errorData.error?.message || ("HTTP_" + response.status);
+    throw new Error(
+      "Firestore gagal membaca " + collection + " (HTTP " +
+      response.status + "): " + detail
+    );
   }
 
   return response.json();
@@ -181,7 +186,7 @@ export default {
     } catch (error) {
       console.error("DateChat Auth:", error.message);
       return responseJSON({
-        error: "Terjadi kesalahan pada layanan login."
+        error: error.message || "Terjadi kesalahan pada layanan login."
       }, 500, origin);
     }
   }
