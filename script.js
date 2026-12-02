@@ -1184,7 +1184,7 @@ resetPasswordForm.addEventListener("submit", async function(event) {
 });
 
 const DATECHAT_AUTH_URL =
-  "https://datechat-auth.sopojaro23.workers.dev";
+  "https://datechat-auth-development.sopojaro23.workers.dev";
 
 // SINKRONISASI USERNAME KE CLOUDFLARE KV
 async function sinkronkanUsernameKeWorker(user, username) {
@@ -4317,11 +4317,11 @@ document.querySelectorAll(".conversation-tabs button")
 // UPLOAD FOTO DAN VIDEO MELALUI IMAGEKIT
 const IMAGEKIT_PUBLIC_KEY = "public_L8LVQdiZUxSw81uEq1EBvF0WuFk=";
 const IMAGEKIT_AUTH_URL =
-  "https://datechat-media.sopojaro23.workers.dev/auth";
+  "https://datechat-media-development.sopojaro23.workers.dev/auth";
 const IMAGEKIT_VIEW_ONCE_UPLOAD_URL =
-  "https://datechat-media.sopojaro23.workers.dev/view-once/upload";
+  "https://datechat-media-development.sopojaro23.workers.dev/view-once/upload";
 const IMAGEKIT_VIEW_ONCE_OPEN_URL =
-  "https://datechat-media.sopojaro23.workers.dev/view-once/open";
+  "https://datechat-media-development.sopojaro23.workers.dev/view-once/open";
 const IMAGEKIT_UPLOAD_URL =
   "https://upload.imagekit.io/api/v1/files/upload";
 
@@ -4932,7 +4932,7 @@ async function uploadMediaDateChat(file, mediaType, caption = '', viewOnce = fal
     formData.append("token", authData.token);
     formData.append("expire", String(authData.expire));
     formData.append("signature", authData.signature);
-    formData.append("folder", "/Home/DateChat/chat-media");
+    formData.append("folder", "/Home/DateChat-Development/chat-media");
     formData.append("useUniqueFileName", "true");
 
     const uploadResponse = await fetch(IMAGEKIT_UPLOAD_URL, {

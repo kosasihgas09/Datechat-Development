@@ -4,13 +4,13 @@ import { getFirestore } from "https://www.gstatic.com/firebasejs/10.12.2/firebas
 import { getDatabase } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyDuTZ3FobHubSUCpLMfADkUmbBWA6u4csI",
-  authDomain: "datechat-2df69.firebaseapp.com",
-  projectId: "datechat-2df69",
-  databaseURL: "https://datechat-2df69-default-rtdb.asia-southeast1.firebasedatabase.app",
-  storageBucket: "datechat-2df69.firebasestorage.app",
-  messagingSenderId: "824429837645",
-  appId: "1:824429837645:web:1b522f8852411d53ef4b04"
+  apiKey: "AIzaSyAY2ajTQviEv9ln18ngQ6I7z3wnn97uoiY",
+  authDomain: "datechat-development.firebaseapp.com",
+  projectId: "datechat-development",
+  databaseURL: "https://datechat-development-default-rtdb.asia-southeast1.firebasedatabase.app",
+  storageBucket: "datechat-development.firebasestorage.app",
+  messagingSenderId: "717681664099",
+  appId: "1:717681664099:web:0cf32e7573d6cae2ae5856"
 };
 
 const app = initializeApp(firebaseConfig);
