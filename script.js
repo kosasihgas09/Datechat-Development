@@ -1071,6 +1071,50 @@ function formatTime(timestamp) {
   });
 }
 
+// FORMAT TERAKHIR DILIHAT DARI REALTIME DATABASE
+function formatLastSeen(timestamp) {
+  if (!timestamp || typeof timestamp !== "number") return "";
+
+  const tanggal = new Date(timestamp);
+  if (isNaN(tanggal.getTime())) return "";
+
+  const sekarang = new Date();
+  const hariIni = new Date(
+    sekarang.getFullYear(),
+    sekarang.getMonth(),
+    sekarang.getDate()
+  );
+
+  const tanggalStatus = new Date(
+    tanggal.getFullYear(),
+    tanggal.getMonth(),
+    tanggal.getDate()
+  );
+
+  const kemarin = new Date(hariIni);
+  kemarin.setDate(kemarin.getDate() - 1);
+
+  const jam = tanggal.toLocaleTimeString("id-ID", {
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+
+  if (tanggalStatus.getTime() === hariIni.getTime()) {
+    return "Terakhir dilihat hari ini pukul " + jam;
+  }
+
+  if (tanggalStatus.getTime() === kemarin.getTime()) {
+    return "Terakhir dilihat kemarin pukul " + jam;
+  }
+
+  return "Terakhir dilihat " +
+    tanggal.toLocaleDateString("id-ID", {
+      day: "numeric",
+      month: "short",
+      year: "numeric"
+    }) + " pukul " + jam;
+}
+
 function formatConversationTime(timestamp) {
   if (!timestamp || !timestamp.toDate) return "";
 
@@ -3502,19 +3546,75 @@ function openRoom(roomId) {
 
   if (partnerUid) {
     if (partnerOnlineStatus) {
-      stopPartnerPresence = onValue(
+      let statusOnlineTeman = null;
+      let lastSeenTeman = null;
+      let lastSeenLoaded = false;
+
+      function tampilkanStatusPresenceTeman() {
+        if (currentRoomId !== roomId) return;
+
+        if (statusOnlineTeman === true) {
+          partnerOnlineStatus.hidden = false;
+          partnerOnlineStatus.style.color = "#55df9a";
+          partnerOnlineStatus.innerHTML =
+            '<span class="partner-online-dot"></span>Online';
+          return;
+        }
+
+        if (
+          lastSeenLoaded &&
+          typeof lastSeenTeman === "number" &&
+          lastSeenTeman > 0
+        ) {
+          partnerOnlineStatus.hidden = false;
+          partnerOnlineStatus.style.color = "#aab6d3";
+          partnerOnlineStatus.textContent =
+            formatLastSeen(lastSeenTeman);
+          return;
+        }
+
+        partnerOnlineStatus.hidden = true;
+      }
+
+      const stopOnlineListener = onValue(
         ref(rtdb, "presence/" + partnerUid + "/online"),
         function(snapshot) {
           if (currentRoomId !== roomId) return;
-          partnerOnlineStatus.hidden = snapshot.val() !== true;
+          statusOnlineTeman = snapshot.val() === true;
+          tampilkanStatusPresenceTeman();
         },
         function(error) {
+          if (currentRoomId !== roomId) return;
           console.warn("Status online teman tidak dapat dibaca:", error);
-          partnerOnlineStatus.hidden = true;
+          statusOnlineTeman = null;
+          tampilkanStatusPresenceTeman();
         }
       );
-    }
 
+      const stopLastSeenListener = onValue(
+        ref(rtdb, "presence/" + partnerUid + "/lastSeen"),
+        function(snapshot) {
+          if (currentRoomId !== roomId) return;
+          lastSeenLoaded = true;
+          const nilai = snapshot.val();
+          lastSeenTeman =
+            typeof nilai === "number" ? nilai : null;
+          tampilkanStatusPresenceTeman();
+        },
+        function(error) {
+          if (currentRoomId !== roomId) return;
+          console.warn("Terakhir dilihat teman tidak dapat dibaca:", error);
+          lastSeenLoaded = true;
+          lastSeenTeman = null;
+          tampilkanStatusPresenceTeman();
+        }
+      );
+
+      stopPartnerPresence = function() {
+        stopOnlineListener();
+        stopLastSeenListener();
+      };
+    }
     stopPartnerProfile = onSnapshot(
       doc(db, "publicProfiles", partnerUid),
       function(snapshot) {
