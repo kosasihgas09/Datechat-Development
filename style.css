@@ -4718,3 +4718,132 @@ button {
   line-height: 1;
   cursor: pointer;
 }
+
+/* DATECHAT - REDESIGN PANEL EDIT PESAN */
+#chatScreen #messageEditPanel {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  flex-shrink: 0;
+  padding: 18px 14px;
+  border-top: 1px solid rgba(98, 162, 255, .25);
+  border-radius: 20px 20px 0 0;
+  background: linear-gradient(160deg, #192d4b, #101b32);
+  box-shadow: 0 -8px 28px rgba(0, 0, 0, .22);
+}
+
+#chatScreen #messageEditPanel[hidden] {
+  display: none !important;
+}
+
+#chatScreen .message-edit-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+#chatScreen .message-edit-heading-text {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-left: 43px;
+}
+
+#chatScreen .message-edit-heading-text::before {
+  content: "✎";
+  position: absolute;
+  left: 2px;
+  top: 0;
+  color: #75b6ff;
+  font-size: 30px;
+  line-height: 1.2;
+}
+
+#chatScreen .message-edit-heading-text strong {
+  color: #f2f7ff;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+#chatScreen .message-edit-heading-text span {
+  color: #a9bdd8;
+  font-size: 12px;
+}
+
+#chatScreen .message-edit-heading > button {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 12px;
+  background: rgba(255,255,255,.07);
+  color: #fff;
+  font-size: 20px;
+}
+
+#chatScreen #messageEditTextarea {
+  width: 100%;
+  min-height: 100px;
+  max-height: 140px;
+  box-sizing: border-box;
+  padding: 14px;
+  border: 1px solid rgba(120, 174, 245, .42);
+  border-radius: 16px;
+  outline: none;
+  background: rgba(10, 24, 45, .75);
+  color: #f3f7ff;
+  font: inherit;
+  font-size: 15px;
+  resize: vertical;
+}
+
+#chatScreen #messageEditTextarea:focus {
+  border-color: #55a5ff;
+  box-shadow: 0 0 0 3px rgba(85, 165, 255, .13);
+}
+
+#chatScreen .message-edit-actions {
+  display: flex;
+  gap: 10px;
+  width: 100%;
+}
+
+#chatScreen .message-edit-actions button {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid rgba(145, 180, 225, .3);
+  border-radius: 14px;
+  background: #293e5d;
+  color: #edf4ff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#chatScreen .message-edit-actions #saveMessageEdit {
+  flex: 1.25;
+  border-color: transparent;
+  background: linear-gradient(135deg, #1685ff, #2563eb);
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(37, 99, 235, .22);
+}
+
+#chatScreen .message-edit-actions button:disabled {
+  opacity: .6;
+}
+
+@media (max-width: 380px) {
+  #chatScreen #messageEditPanel {
+    padding: 13px 10px;
+    gap: 12px;
+  }
+
+  #chatScreen .message-edit-actions button {
+    min-height: 44px;
+    padding: 8px 7px;
+    font-size: 12px;
+  }
+}
