@@ -4847,3 +4847,32 @@ button {
     font-size: 12px;
   }
 }
+
+/* DATECHAT: BARIS BARU DAN META PESAN SEPERTI WHATSAPP */
+#chatScreen .message-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#chatScreen .message-meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  margin-top: 4px;
+  min-height: 12px;
+}
+
+#chatScreen .message-time {
+  display: inline;
+  margin-top: 0;
+  line-height: 1.2;
+}
+
+#chatScreen .message-status {
+  display: inline-block;
+  margin-top: 0;
+  padding-right: 0;
+  line-height: 1;
+  white-space: nowrap;
+}

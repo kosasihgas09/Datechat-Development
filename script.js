@@ -3989,12 +3989,16 @@ if (data.text && data.text.trim()) {
 
         bubble.appendChild(isiPesan);
 
+        // WADAH JAM DAN STATUS PESAN
+        const messageMeta = document.createElement("div");
+        messageMeta.className = "message-meta";
+
         // JAM PESAN
         const waktuPesan = document.createElement("span");
         waktuPesan.className = "message-time";
         waktuPesan.textContent = (data.editedAt ? "Diedit · " : "") + formatTime(data.createdAt);
         if (waktuPesan.textContent) {
-          bubble.appendChild(waktuPesan);
+          messageMeta.appendChild(waktuPesan);
         }
 
         // Geser pesan ke kanan untuk membalas
@@ -4045,9 +4049,10 @@ if (data.text && data.text.trim()) {
             status.textContent = "✓";
           }
 
-          bubble.appendChild(status);
+          messageMeta.appendChild(status);
         }
 
+        bubble.appendChild(messageMeta);
         messages.appendChild(bubble);
       });
 
@@ -4078,6 +4083,8 @@ if (data.text && data.text.trim()) {
 // KIRIM PESAN
 chatForm.addEventListener("submit", async function(event) {
   event.preventDefault();
+
+  if (event.submitter !== chatForm.querySelector(".send-button")) return;
 
   const text = chatInput.value.trim();
 
@@ -4182,7 +4189,7 @@ document.getElementById("attachLink").addEventListener("click", function() {
   }
 
   chatInput.value = url.href;
-  chatForm.requestSubmit();
+  chatForm.requestSubmit(chatForm.querySelector(".send-button"));
 });
 
 // KOLOM PESAN OTOMATIS MEMANJANG
@@ -4191,13 +4198,19 @@ chatInput.addEventListener("input", function() {
   this.style.height = Math.min(this.scrollHeight, 120) + "px";
 });
 
-// ENTER UNTUK KIRIM, SHIFT + ENTER UNTUK BARIS BARU
+// ENTER UNTUK MEMBUAT BARIS BARU
 chatInput.addEventListener("keydown", function(event) {
-  if (event.key === "Enter" && !event.shiftKey) {
-    event.preventDefault();
-    chatForm.requestSubmit();
-  }
+  if (event.key !== "Enter" || event.isComposing) return;
+
+  event.preventDefault();
+
+  const start = this.selectionStart;
+  const end = this.selectionEnd;
+
+  this.setRangeText("\n", start, end, "end");
+  this.dispatchEvent(new Event("input", { bubbles: true }));
 });
+
 
 // EMOJI DAN STICKER DATECHAT
 function tutupPicker() {
